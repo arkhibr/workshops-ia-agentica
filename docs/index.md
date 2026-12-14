@@ -1,4 +1,39 @@
-# Workshop: IA Agêntica na Prática
+---
+template: home.html
+title: "Início"
+banner:
+  title: "IA Agêntica na Prática"
+  text: "Workshop de engenharia agêntica disciplinada para equipes de desenvolvimento C#, JavaScript e TypeScript. 10 sessões, 20 horas."
+  button:
+    label: "Começar"
+    link: "sessao-01-o-que-mudou/"
+  button2:
+    label: "Referências"
+    link: "referencia/bibliografia/"
+cards_title: "Os quatro blocos"
+cards_position: "top"
+cards:
+  - section: "Bloco 1 · S1–S2"
+    icon: "lucide/compass"
+    title: "Fundamentos e ambiente de trabalho com agentes"
+    text: "Modelo mental do Software 3.0 e primeiro uso da ferramenta."
+    link: "sessao-01-o-que-mudou/"
+  - section: "Bloco 2 · S3–S5"
+    icon: "lucide/file-text"
+    title: "Especificação de requisitos e regras de negócio"
+    text: "Especificação precisa do comportamento esperado, do requisito ao código."
+    link: "sessao-03-exploracao-especificacao/"
+  - section: "Bloco 3 · S6–S7"
+    icon: "lucide/flask-conical"
+    title: "Testes e uso de IA por papel"
+    text: "Verificação do código contra o plano e casos de uso por papel."
+    link: "sessao-06-spec-kit-aprofundado/"
+  - section: "Bloco 4 · S8–S10"
+    icon: "lucide/bot"
+    title: "Skills, agentes e uso nas empresas"
+    text: "Skills e agentes próprios, governança e o horizonte de 2027."
+    link: "sessao-08-skills-e-agentes/"
+---
 
 Workshop de engenharia agêntica disciplinada para equipes de desenvolvimento C#, JavaScript e TypeScript. As dez sessões conduzem o time do uso ad hoc de LLMs, em que cada desenvolvedor pede código do próprio jeito e sem vocabulário compartilhado, até uma esteira de engenharia em que o agente executa sob especificação e verificação definidas pela equipe.
 
