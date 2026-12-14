@@ -115,12 +115,9 @@
   --md-footer-fg-color--lighter: #8aa0a8;
 }
 
-/* ───────── Tipografia e legibilidade ───────── */
-.md-typeset {
-  font-size: 0.8rem; /* ~16px com a base do tema */
-  line-height: 1.7;
-}
-
+/* ───────── Tipografia e legibilidade ─────────
+   O tamanho e a entrelinha do texto do corpo são os padrões do Zensical
+   (sem sobrescrita). Aqui ficam só os títulos e a coluna de leitura. */
 .md-typeset h1,
 .md-typeset h2,
 .md-typeset h3,
@@ -145,9 +142,9 @@
   font-weight: 600;
 }
 
-/* Coluna de leitura confortável */
+/* Coluna de leitura: teto de largura proporcional ao tamanho padrão do texto */
 .md-content__inner {
-  max-width: 46rem;
+  max-width: 43rem;
 }
 
 .md-header__title,
