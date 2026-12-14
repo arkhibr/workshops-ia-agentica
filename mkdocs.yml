@@ -9,19 +9,43 @@ exclude_docs: |
 
 theme:
   name: material
+  custom_dir: overrides
   language: pt-BR
+  logo: assets/logo-arkhi.png
+  favicon: assets/favicon.png
+  font:
+    text: Inter
+    code: JetBrains Mono
   palette:
-    scheme: default
-    primary: green
-    accent: green
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: lucide/sun
+        name: Alternar para o modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: lucide/moon
+        name: Alternar para o modo claro
   features:
     - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
     - navigation.indexes
     - navigation.top
     - navigation.footer
     - content.code.copy
     - search.suggest
+
+extra_css:
+  - stylesheets/arkhi.css
+
+extra:
+  generator: false
 
 markdown_extensions:
   - toc:
@@ -38,7 +62,7 @@ markdown_extensions:
 
 nav:
   - Início: index.md
-  - Bloco 1 — Fundamentos e ambiente de trabalho com agentes:
+  - Bloco 1:
       - S1 — Modos de trabalho com IA no desenvolvimento de software:
           - Visão geral: sessao-01-o-que-mudou/index.md
           - Modos de trabalho com IA: sessao-01-o-que-mudou/modos-de-trabalho.md
@@ -65,7 +89,7 @@ nav:
           - Oficina de ferramentas: sessao-02-ambiente-agentico/oficina-de-ferramentas.md
           - Exercícios: sessao-02-ambiente-agentico/exercicios.md
           - Síntese e referências: sessao-02-ambiente-agentico/sintese-e-referencias.md
-  - Bloco 2 — Especificação de requisitos e regras de negócio:
+  - Bloco 2:
       - S3 — Especificação de requisitos antes de pedir código ao agente:
           - Visão geral: sessao-03-exploracao-especificacao/index.md
           - "Tema 1 — Conceitos: Intervenção socrática": sessao-03-exploracao-especificacao/intervencao-socratica-conceitos.md
@@ -98,7 +122,7 @@ nav:
           - "Tema 2 — Exemplo de aplicação de IA": sessao-05-decomposicao/do-plano-ao-codigo-exemplo-de-aplicacao-de-ia.md
           - "Tema 2 — Exercício de IA": sessao-05-decomposicao/do-plano-ao-codigo-exercicio.md
           - Síntese e referências: sessao-05-decomposicao/sintese-e-referencias.md
-  - Bloco 3 — Testes e uso de IA por papel:
+  - Bloco 3:
       - "S6 — Revisão da especificação e testes escritos antes do código":
           - Visão geral: sessao-06-spec-kit-aprofundado/index.md
           - Contexto da prática: sessao-06-spec-kit-aprofundado/contexto-da-pratica.md
@@ -122,7 +146,7 @@ nav:
           - Pitch de um caso de uso: sessao-07-casos-de-uso-por-papel/pitch-de-caso-de-uso.md
           - Exercícios: sessao-07-casos-de-uso-por-papel/exercicios.md
           - Síntese e referências: sessao-07-casos-de-uso-por-papel/sintese-e-referencias.md
-  - Bloco 4 — Skills, agentes e uso nas empresas:
+  - Bloco 4:
       - S8 — Construção de skills e agentes próprios da equipe:
           - Visão geral: sessao-08-skills-e-agentes/index.md
           - Skills: sessao-08-skills-e-agentes/skills.md

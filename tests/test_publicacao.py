@@ -38,12 +38,13 @@ class WorkflowTest(unittest.TestCase):
         ordem = [
             self.texto.index("python -m unittest discover -s tests"),
             self.texto.index("python scripts/validate_content.py --all"),
-            self.texto.index("mkdocs build --strict"),
+            self.texto.index("zensical build --strict"),
         ]
         self.assertEqual(sorted(ordem), ordem)
 
     def test_constroi_em_modo_estrito(self):
-        self.assertIn("mkdocs build --strict", self.texto)
+        self.assertIn("zensical build --strict", self.texto)
+        self.assertNotIn("mkdocs build", self.texto)
 
     def test_publica_no_ambiente_do_github_pages(self):
         self.assertIn("environment:\n      name: github-pages", self.texto)
@@ -51,6 +52,46 @@ class WorkflowTest(unittest.TestCase):
 
     def test_o_job_de_deploy_depende_do_job_de_build(self):
         self.assertIn("needs: build", self.texto)
+
+    def test_pull_request_verifica_mas_nao_publica(self):
+        self.assertIn("pull_request:\n    branches:\n      - main", self.texto)
+        deploy = self.texto[self.texto.index("  deploy:"):]
+        self.assertIn("if: github.event_name != 'pull_request'", deploy)
+        self.assertIn("actions/upload-artifact@v4", self.texto)
+        self.assertIn("if: github.event_name == 'pull_request'", self.texto)
+
+    def test_permissao_de_publicar_fica_so_no_job_de_deploy(self):
+        antes_do_deploy = self.texto[: self.texto.index("  deploy:")]
+        self.assertNotIn("pages: write", antes_do_deploy)
+        self.assertNotIn("id-token: write", antes_do_deploy)
+
+    def test_configurar_o_pages_roda_so_no_job_com_permissao_de_pages(self):
+        """O passo consulta a API do Pages, que exige "pages: write".
+
+        Essa permissão existe só no job de deploy; no job de build o passo falharia
+        no push em main (a leitura responde 404 sem a permissão).
+        """
+        corte = self.texto.index("  deploy:")
+        build, deploy = self.texto[:corte], self.texto[corte:]
+        self.assertNotIn("actions/configure-pages", build)
+        self.assertIn("actions/configure-pages@v5", deploy)
+        self.assertLess(
+            deploy.index("actions/configure-pages"), deploy.index("actions/deploy-pages")
+        )
+        self.assertIn("pages: write", deploy)
+
+    def test_overrides_so_tem_modelos_porque_o_resto_vira_arquivo_publicado(self):
+        """O Zensical copia para o site os arquivos de overrides/ que não são modelos."""
+        extras = [p.name for p in (ROOT / "overrides").iterdir() if p.suffix != ".html"]
+        self.assertEqual([], extras, "overrides/ só deve ter modelos .html")
+
+    def test_pull_request_nao_cancela_a_publicacao_da_main(self):
+        self.assertIn("group: pages-${{ github.ref }}", self.texto)
+
+    def test_o_zensical_esta_fixado_em_versao_exata(self):
+        requisitos = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+        self.assertRegex(requisitos, r"(?m)^zensical==\d+\.\d+\.\d+$")
+        self.assertNotIn("mkdocs", requisitos)
 
 
 class ComandosDocumentadosTest(unittest.TestCase):
